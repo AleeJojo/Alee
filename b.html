@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jonathan Jules Alexis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Jost:wght@400;600&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Jost", sans-serif;
+            background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #f1c40f;
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: #f1c40f;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ffd32a;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1 id="titre">Jonathan Jules Alexis</h1>
+        <p id="bio">
+            Jonathan Jules Alexis est un producteur de musique passionné, animé par une créativité sans limite et une vision unique du son. À travers ses compositions et ses productions, il fusionne différents styles musicaux pour donner naissance à des œuvres originales, authentiques et intemporelles.<br><br>
+            Toujours en quête d’innovation, il explore les sonorités modernes tout en restant fidèle à l’essence émotionnelle de la musique. Que ce soit en studio ou en collaboration avec d’autres artistes, Jonathan Jules Alexis met son talent et son savoir-faire au service de créations qui marquent les esprits et touchent les âmes.<br><br>
+            Son parcours reflète une détermination constante : transformer chaque idée en une expérience sonore qui transcende les frontières et unit les auditeurs autour de la musique.
+        </p>
+        <button id="btnChange">Changer le titre</button>
+    </div>
+
+    <script>
+        const titre = document.getElementById("titre");
+        const bouton = document.getElementById("btnChange");
+
+        bouton.addEventListener("click", () => {
+            titre.textContent = "Bienvenue dans l’univers de Jonathan Jules Alexis 🎶";
+        });
+    </script>
+</body>
+</html>

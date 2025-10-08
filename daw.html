@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini DAW - Studio Web</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1a1a1a;
+      color: white;
+      text-align: center;
+    }
+    h1 {
+      margin-top: 20px;
+      color: #00ffcc;
+    }
+    .track {
+      margin: 20px auto;
+      padding: 15px;
+      width: 80%;
+      background: #2a2a2a;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    }
+    .controls {
+      margin-top: 20px;
+    }
+    button {
+      background: #00ffcc;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #00cca3;
+    }
+    input[type="range"] {
+      width: 200px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎚️ Mini DAW - Studio Web</h1>
+
+  <!-- Piste Batterie -->
+  <div class="track">
+    <h3>🥁 Batterie</h3>
+    <audio id="drums" src="sounds/drums.mp3" loop></audio>
+    <button onclick="playTrack('drums')">▶️ Play</button>
+    <button onclick="stopTrack('drums')">⏹ Stop</button><br>
+    Volume : <input type="range" min="0" max="1" step="0.01" value="1" onchange="setVolume('drums', this.value)">
+  </div>
+
+  <!-- Piste Basse -->
+  <div class="track">
+    <h3>🎸 Basse</h3>
+    <audio id="bass" src="sounds/bass.mp3" loop></audio>
+    <button onclick="playTrack('bass')">▶️ Play</button>
+    <button onclick="stopTrack('bass')">⏹ Stop</button><br>
+    Volume : <input type="range" min="0" max="1" step="0.01" value="1" onchange="setVolume('bass', this.value)">
+  </div>
+
+  <!-- Piste Synthé -->
+  <div class="track">
+    <h3>🎹 Synthé</h3>
+    <audio id="synth" src="sounds/synth.mp3" loop></audio>
+    <button onclick="playTrack('synth')">▶️ Play</button>
+    <button onclick="stopTrack('synth')">⏹ Stop</button><br>
+    Volume : <input type="range" min="0" max="1" step="0.01" value="1" onchange="setVolume('synth', this.value)">
+  </div>
+
+  <div class="controls">
+    <h2>Contrôles Globaux</h2>
+    <button onclick="playAll()">▶️ Jouer Tout</button>
+    <button onclick="stopAll()">⏹ Stop Tout</button>
+  </div>
+
+  <script>
+    function playTrack(id) {
+      const track = document.getElementById(id);
+      track.play();
+    }
+
+    function stopTrack(id) {
+      const track = document.getElementById(id);
+      track.pause();
+      track.currentTime = 0;
+    }
+
+    function setVolume(id, volume) {
+      const track = document.getElementById(id);
+      track.volume = volume;
+    }
+
+    function playAll() {
+      document.querySelectorAll("audio").forEach(track => track.play());
+    }
+
+    function stopAll() {
+      document.querySelectorAll("audio").forEach(track => {
+        track.pause();
+        track.currentTime = 0;
+      });
+    }
+  </script>
+</body>
+</html>
